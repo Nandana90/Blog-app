@@ -5,22 +5,33 @@ export default function BlogCard({ post }) {
     <Link href={`/blog/${post.id}`} className="blog-card-link">
       <article className="blog-card">
 
-        <div className="blog-header">
-          <span className="blog-category">Blog</span>
+        {/* Category */}
+        <div className="blog-card-top">
+          <span className="blog-category">
+            Technology
+          </span>
+
+          <span className="blog-date">
+            {new Date(Number(post.createdAt) * 1000).toLocaleDateString()}
+          </span>
         </div>
 
-        <div className="blog-content">
+        {/* Title */}
+        <h2 className="blog-title">
+          {post.title}
+        </h2>
 
-          <h2 className="blog-title">
-            {post.title}
-          </h2>
+        {/* Description */}
+        <p className="blog-text">
+          {post.content.length > 140
+            ? `${post.content.slice(0, 140)}...`
+            : post.content}
+        </p>
 
-          <p className="blog-text">
-            {post.content.slice(0, 120)}...
-          </p>
+        {/* Divider */}
+        <div className="blog-divider"></div>
 
-        </div>
-
+        {/* Footer */}
         <div className="blog-footer">
 
           <div className="blog-author">
@@ -31,14 +42,22 @@ export default function BlogCard({ post }) {
 
             <div className="author-details">
               <h4>{post.author}</h4>
-              <span>Author</span>
+              <p>Software Developer</p>
             </div>
 
           </div>
 
-          <span className="blog-read">
-            Read →
-          </span>
+          <div className="blog-read">
+
+            <span className="read-time">
+              5 min read
+            </span>
+
+            <span className="read-btn">
+              Read Article →
+            </span>
+
+          </div>
 
         </div>
 

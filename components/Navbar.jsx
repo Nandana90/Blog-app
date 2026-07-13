@@ -7,7 +7,7 @@ export default function Navbar() {
       <div className="navbar-container">
 
         <Link href="/" className="navbar-logo">
-          NextBlog
+          ✍️ NextBlog
         </Link>
 
         <div className="navbar-links">
@@ -24,4 +24,4 @@ export default function Navbar() {
 
     </nav>
   );
-}
+}s
